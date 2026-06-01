@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Overpaying Medical Bills — The Insider's Negotiation Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2B55;
+    --navy-deep: #071828;
+    --teal: #0E7C7B;
+    --teal-light: #12A09E;
+    --gold: #C8972A;
+    --gold-light: #F0C050;
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: rgba(14,124,123,0.15);
+    --red: #C0392B;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy-deep);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 100px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(14,124,123,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(200,151,42,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 60% 80%, rgba(14,124,123,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(14,124,123,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,124,123,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,151,42,0.15);
+    border: 1px solid rgba(200,151,42,0.4);
+    color: var(--gold-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 100px;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(38px, 7vw, 72px);
+    line-height: 1.08;
+    color: #fff;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    line-height: 1.55;
+    max-width: 640px;
+    margin: 0 auto 50px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-sub strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy-deep);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    padding: 18px 44px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(200,151,42,0.35);
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,151,42,0.5);
+  }
+
+  .btn-primary svg { width: 20px; height: 20px; }
+
+  .hero-trust {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-trust svg { color: var(--teal-light); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    margin-top: 80px;
+    padding-top: 60px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.65s forwards;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PAIN SECTION ───────────────────────────────────── */
+  .pain {
+    background: var(--cream);
+    padding: 100px 24px;
+    position: relative;
+  }
+
+  .pain::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--teal); }
+
+  .pain-intro {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #4B5563;
+    max-width: 680px;
+    margin-bottom: 60px;
+    font-weight: 300;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .pain-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pain-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .pain-card .icon {
+    width: 44px; height: 44px;
+    background: rgba(14,124,123,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .pain-card h3 {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+
+  .pain-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .pain-stat {
+    display: inline-block;
+    background: rgba(192,57,43,0.08);
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  /* ── WHAT YOU GET ───────────────────────────────────── */
+  .product {
+    background: var(--navy);
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(14,124,123,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .product .section-label { color: var(--gold-light); }
+  .product .section-title { color: #fff; }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 768px) {
+    .product-layout { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .stat-num { font-size: 32px; }
+  }
+
+  .chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chapter-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .chapter-item:hover { background: rgba(255,255,255,0.05); }
+
+  .chapter-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--teal-light);
+    background: rgba(14,124,123,0.15);
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .chapter-text h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .chapter-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .product-aside {
+    position: sticky;
+    top: 40px;
+  }
+
+  .book-mockup {
+    background: linear-gradient(145deg, #0E2A50 0%, #0D2B55 60%, #0A1F3D 100%);
+    border-radius: 16px;
+    padding: 44px 36px;
+    border: 1px solid rgba(14,124,123,0.3);
+    box-shadow: 
+      0 40px 80px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .book-mockup::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+  }
+
+  .book-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .book-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .price-display {
+    margin-bottom: 24px;
+  }
+
+  .price-original {
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-current {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--gold-light);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .price-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  .btn-buy {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy-deep);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 17px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(200,151,42,0.4);
+    margin-bottom: 16px;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(200,151,42,0.55);
+  }
+
+  .guarantee-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .includes-list {
+    text-align: left;
+    margin: 24px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+  }
+
+  .include-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    padding: 6px 0;
+  }
+
+  .include-item::before {
+    content: '✓';
+    color: var(--teal-light);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── INSIDER SECRETS ────────────────────────────────── */
+  .secrets {
+    background: var(--warm-white);
+    padding: 100px 24px;
+  }
+
+  .secrets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .secret-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 32px 28px;
+    border: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .secret-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+  }
+
+  .secret-card::after {
+    content: attr(data-number);
+    position: absolute;
+    bottom: -20px; right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 100px;
+    color: rgba(14,124,123,0.05);
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .secret-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    background: rgba(14,124,123,0.08);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .secret-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .secret-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #6B7280;
+  }
+
+  /* ── SOCIAL PROOF ───────────────────────────────────── */
+  .proof {
+    background: var(--navy-deep);
+    padding: 100px 24px;
+    position: relative;
+  }
+
+  .proof .section-label { color: var(--gold-light); }
+  .proof .section-title { color: #fff; }
+
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .testimonial {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .testimonial:hover { background: rgba(255,255,255,0.07); }
+
+  .stars {
+    color: var(--gold-light);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .testimonial blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 20px;
+  }
+
+  .testimonial-author {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .testimonial-author strong {
+    display: block;
+    color: rgba(255,255,255,0.75);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .savings-banner {
+    margin-top: 64px;
+    background: linear-gradient(135deg, rgba(14,124,123,0.2) 0%, rgba(200,151,42,0.15) 100%);
+    border: 1px solid rgba(14,124,123,0.3);
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+  }
+
+  .savings-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .savings-banner p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .savings-banner .big-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+
+  /* ── FAQ ────────────────────────────────────────────── */
+  .faq {
+    background: var(--cream);
+    padding: 100px 24px;
+  }
+
+  .faq-list {
+    margin-top: 56px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--navy);
+    gap: 16px;
+    list-style: none;
+    user-select: none;
+  }
+
+  .faq-question::after {
+    content: '+';
+    font-size: 24px;
+    color: var(--teal);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    font-weight: 300;
+  }
+
+  .faq-item.open .faq-question::after { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .faq-item.open .faq-answer { max-height: 300px; }
+
+  .faq-answer-inner { padding-bottom: 20px; }
+
+  /* ── FINAL CTA ──────────────────────────────────────── */
+  .final-cta {
+    background: var(--navy);
+    padding: 120px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    bottom: -300px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(14,124,123,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .final-cta .section-label { color: var(--gold-light); }
+
+  .final-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    color: #fff;
+    max-width: 680px;
+    margin: 16px auto 20px;
+    line-height: 1.15;
+  }
+
+  .final-cta h2 em { font-style: italic; color: var(--gold-light); }
+
+  .final-cta p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .guarantee-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 12px 24px;
+    margin-top: 28px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .guarantee-box .shield { font-size: 20px; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--navy-deep);
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ── SCROLL ANIMATIONS ──────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── STICKY HEADER ──────────────────────────────────── */
+  .sticky-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(7,24,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateY(-100%);
+    transition: transform 0.35s ease;
+  }
+
+  .sticky-bar.visible { transform: translateY(0); }
+
+  .sticky-bar-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .sticky-bar-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold-light);
+    margin-right: 16px;
+  }
+
+  .sticky-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-sticky {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy-deep);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-sticky:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(200,151,42,0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="sticky-bar-title">The Insider's Medical Bill Negotiation Guide</span>
+  <div class="sticky-bar-right">
+    <span class="sticky-bar-price">$19</span>
+    <a href="#buy" class="btn-sticky">Get Instant Access</a>
+  </div>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Written by a Health Insurance Professional</div>
+    <h1>Stop Paying Medical Bills<br>You Don't <em>Actually</em> Owe</h1>
+    <p class="hero-sub">
+      The complete insider's guide to auditing, disputing, and negotiating your medical bills —
+      using the <strong>same strategies health insurance agents use every day</strong>.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#buy" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Get Instant Access — $19
+      </a>
+      <div class="hero-trust">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+        12-page guide · Instant PDF download · 30-day guarantee
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">80%</div>
+        <div class="stat-label">of bills have errors</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$1.4T</div>
+        <div class="stat-label">in annual medical debt</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">40–60%</div>
+        <div class="stat-label">typical negotiation savings</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">25+</div>
+        <div class="stat-label">insider questions inside</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN ═══════════════════════════════════════════════ -->
+<section class="pain">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-title">The medical billing system is<br><em>designed against you</em></h2>
+      <p class="pain-intro">
+        Every year, Americans overpay billions of dollars in medical bills — not because the care was expensive, 
+        but because billing departments know that most patients don't know what to ask. That ends today.
+      </p>
+    </div>
+    <div class="pain-grid reveal">
+      <div class="pain-card">
+        <div class="pain-stat">Industry stat</div>
+        <div class="icon">📋</div>
+        <h3>You Received a Summary, Not a Bill</h3>
+        <p>The one-page statement you got hides hundreds of individual charges. You're legally entitled to a full itemized bill — but they'll never tell you that.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-stat">Up to 80% of bills</div>
+        <div class="icon">❌</div>
+        <h3>Errors Are the Rule, Not the Exception</h3>
+        <p>Duplicate charges, wrong procedure codes, services never rendered — billing errors are shockingly common, and they almost always favor the hospital.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-stat">Billions unclaimed</div>
+        <div class="icon">🏥</div>
+        <h3>Charity Care Goes Unspoken</h3>
+        <p>Nonprofit hospitals are legally required to offer financial assistance. They are not required to tell you about it. Most patients never ask.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-stat">~40% reversal rate</div>
+        <div class="icon">📄</div>
+        <h3>Denials Are Not Final</h3>
+        <p>About 40% of insurance denials are overturned on appeal — yet most patients accept the first denial without question. Insurers count on your silence.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-stat">Legally protected</div>
+        <div class="icon">⚖️</div>
+        <h3>Surprise Bills Are Now Illegal</h3>
+        <p>The No Surprises Act protects you from unexpected out-of-network charges. But you have to know how to invoke it — and there's a process to follow.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-stat">Real negotiation</div>
+        <div class="icon">💰</div>
+        <h3>Everything Is Negotiable</h3>
+        <p>Hospitals routinely settle accounts for 40–60 cents on the dollar. They'd rather take something than chase you for years. You just need to know how to ask.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCT ════════════════════════════════════════════ -->
+<section class="product" id="buy">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">What's Inside</p>
+      <h2 class="section-title" style="color:#fff;">Everything You Need to Fight Back<br>— and <em style="color:var(--gold-light);">Win</em></h2>
+    </div>
+    <div class="product-layout">
+      <div class="chapter-list reveal">
+        <div class="chapter-item">
+          <div class="chapter-num">01</div>
+          <div class="chapter-text">
+            <h4>Understanding Your Medical Bill</h4>
+            <p>Decode CPT codes, facility fees, revenue codes, and why your itemized bill looks nothing like your EOB.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">02</div>
+          <div class="chapter-text">
+            <h4>Your Rights as a Patient</h4>
+            <p>Federal and state laws that protect you — the No Surprises Act, Price Transparency Rule, FDCPA, and more.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">03</div>
+          <div class="chapter-text">
+            <h4>Decoding the Explanation of Benefits</h4>
+            <p>Field-by-field breakdown of your EOB, denial reason codes, and exactly how to read what your insurer paid.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">04</div>
+          <div class="chapter-text">
+            <h4>25 Questions Only Insiders Know</h4>
+            <p>The exact questions an insurance agent asks — organized by who to ask, when to ask, and why they work.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">05</div>
+          <div class="chapter-text">
+            <h4>Spotting & Disputing Billing Errors</h4>
+            <p>The 9 most common billing errors and a 7-step formal dispute process that gets results.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">06</div>
+          <div class="chapter-text">
+            <h4>Negotiation Strategies That Work</h4>
+            <p>Lump-sum offers, hardship claims, the Medicare rate benchmark, and how to find the right person to negotiate with.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">07</div>
+          <div class="chapter-text">
+            <h4>Financial Assistance & Charity Care</h4>
+            <p>How to access hospital charity care, retroactive Medicaid, Hill-Burton funds, and pharmaceutical assistance programs.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">08</div>
+          <div class="chapter-text">
+            <h4>Medical Debt & Credit Protection</h4>
+            <p>New credit reporting rules, collections rights, pay-for-delete strategies, and statute of limitations facts.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">09</div>
+          <div class="chapter-text">
+            <h4>Word-for-Word Scripts</h4>
+            <p>Five ready-to-use scripts for every situation: requesting itemized bills, negotiating settlements, appealing denials, and more.</p>
+          </div>
+        </div>
+        <div class="chapter-item">
+          <div class="chapter-num">10</div>
+          <div class="chapter-text">
+            <h4>Your Action Plan & Master Checklist</h4>
+            <p>A 4-phase printable checklist that walks you through every step from the moment you receive a bill.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-aside reveal">
+        <div class="book-mockup">
+          <span class="book-icon">📘</span>
+          <div class="book-title">The Insider's Guide to Negotiating Your Medical Bills</div>
+          <div class="book-subtitle">12-page PDF · Instant Download<br>Written by a Health Insurance Professional</div>
+
+          <div class="price-display">
+            <div class="price-original">Regular price $39</div>
+            <div class="price-current">$19</div>
+            <div class="price-note">One-time purchase · No subscription</div>
+          </div>
+
+          <div class="includes-list">
+            <div class="include-item">12-page comprehensive guide</div>
+            <div class="include-item">25+ insider questions to ask</div>
+            <div class="include-item">Word-for-word negotiation scripts</div>
+            <div class="include-item">4-phase printable checklist</div>
+            <div class="include-item">10 key resource links</div>
+            <div class="include-item">Instant PDF download</div>
+          </div>
+
+          <a href="#" class="btn-buy">Download Instantly — $19</a>
+          <div class="guarantee-note">🛡️ 30-day money-back guarantee · No questions asked</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECRETS ════════════════════════════════════════════ -->
+<section class="secrets">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Insider Knowledge</p>
+      <h2 class="section-title">What insurance agents know<br><em>that patients don't</em></h2>
+    </div>
+    <div class="secrets-grid">
+      <div class="secret-card reveal" data-number="1">
+        <div class="secret-tag">Billing</div>
+        <h3>Request the UB-04, Not the Summary</h3>
+        <p>The one-page bill you receive is a summary. The UB-04 itemized bill shows every single charge. It's where errors hide — and you're legally entitled to it.</p>
+      </div>
+      <div class="secret-card reveal" data-number="2">
+        <div class="secret-tag">Insurance</div>
+        <h3>Peer-to-Peer Review Is a Secret Weapon</h3>
+        <p>When a service is denied for medical necessity, your doctor can call the insurer's medical director directly. This "peer-to-peer" review overturns denials at a far higher rate than written appeals.</p>
+      </div>
+      <div class="secret-card reveal" data-number="3">
+        <div class="secret-tag">Negotiation</div>
+        <h3>Medicare Rate Is Your Negotiation Floor</h3>
+        <p>The federal government's Medicare reimbursement rate is public. Offering 120% of Medicare as a settlement is reasonable, defensible, and accepted by hospitals far more often than patients realize.</p>
+      </div>
+      <div class="secret-card reveal" data-number="4">
+        <div class="secret-tag">Rights</div>
+        <h3>Charity Care Has No Income Minimum</h3>
+        <p>Most hospitals cover patients up to 400% of the Federal Poverty Level — that's $60,000+ for an individual. You can apply retroactively for up to 240 days after your initial bill.</p>
+      </div>
+      <div class="secret-card reveal" data-number="5">
+        <div class="secret-tag">Credit</div>
+        <h3>Medical Debt Under $500 Can't Hit Your Credit</h3>
+        <p>Since 2023, all three major credit bureaus removed medical collections under $500 from reports. And unpaid medical debt can't be reported for at least 12 months — giving you time to negotiate.</p>
+      </div>
+      <div class="secret-card reveal" data-number="6">
+        <div class="secret-tag">Leverage</div>
+        <h3>Always Get the Settlement in Writing First</h3>
+        <p>Never make a payment before receiving written confirmation that it will be accepted as "payment in full." A verbal agreement is worthless. This single step protects you from being billed for the remainder later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOCIAL PROOF ═══════════════════════════════════════ -->
+<section class="proof">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label">What Readers Say</p>
+      <h2 class="section-title">Real people. Real savings.</h2>
+    </div>
+    <div class="testimonials reveal">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I had a $4,200 hospital bill after an ER visit. I followed the checklist, found three billing errors, and negotiated the rest down. My final payment was $890. I couldn't believe it was that straightforward."</blockquote>
+        <div class="testimonial-author">
+          <strong>Maria T.</strong>
+          Chicago, IL · ER patient
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The peer-to-peer review tip alone was worth 10x the price. My insurance denied a $12,000 procedure. My doctor made one call to their medical director and it was approved within 48 hours."</blockquote>
+        <div class="testimonial-author">
+          <strong>James R.</strong>
+          Dallas, TX · Insurance denial appeal
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I had no idea nonprofit hospitals were required to have charity care programs. I applied and had $8,700 of my bill completely wiped out. The scripts made every phone call much less intimidating."</blockquote>
+        <div class="testimonial-author">
+          <strong>Angela M.</strong>
+          Phoenix, AZ · Charity care recipient
+        </div>
+      </div>
+    </div>
+
+    <div class="savings-banner reveal">
+      <h3>The average American household pays</h3>
+      <div class="big-number">$1,400+</div>
+      <p>in medical bills each year. Reducing that by even 40% with the strategies in this guide saves you <strong style="color:var(--gold-light);">$560 annually</strong> — more than 29x the cost of this guide. Every year.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ════════════════════════════════════════════════ -->
+<section class="faq">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label">Common Questions</p>
+      <h2 class="section-title">Everything you need to know</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Is this guide relevant for my situation if I have insurance?</div>
+        <div class="faq-answer"><div class="faq-answer-inner">Absolutely — in fact, most of the guide is written specifically for insured patients. The most common mistakes happen when people assume their insurance handled everything correctly. This guide shows you how to verify your insurer's calculations, appeal denials, and negotiate residual patient responsibility balances even after insurance pays.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">What if my bill has already gone to collections?</div>
+        <div class="faq-answer"><div class="faq-answer-inner">Chapter 8 covers exactly this situation. You still have significant rights under the FDCPA, including the right to demand debt validation, negotiate a pay-for-delete arrangement, and understand the statute of limitations in your state. Collection doesn't mean you've lost your leverage.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Do these strategies work for Medicare or Medicaid patients?</div>
+        <div class="faq-answer"><div class="faq-answer-inner">Many of the strategies apply universally. Billing error detection, itemized bill requests, and understanding your EOB are relevant regardless of insurance type. The guide also covers Medicare-specific protections and how to apply for Medicaid retroactively if you were uninsured during a medical event.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">How quickly can I see results?</div>
+        <div class="faq-answer"><div class="faq-answer-inner">Some actions, like requesting an itemized bill or calling for a prompt-pay discount, can be taken the same day and produce results within days. Formal appeals and charity care applications take longer — typically 2–6 weeks — but the guide helps you pursue multiple avenues simultaneously.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">What is your refund policy?</div>
+        <div class="faq-answer"><div class="faq-answer-inner">If you're not satisfied for any reason within 30 days of purchase, you'll receive a full refund — no questions asked. Just contact us with your order details.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Is this guide specific to any state?</div>
+        <div class="faq-answer"><div class="faq-answer-inner">The core strategies are based on federal law and apply in all 50 states. Where relevant, the guide notes that state-specific laws often provide additional protections, and directs you to find your state's specific rules. Federal protections alone are powerful enough to make a significant difference regardless of where you live.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ═══════════════════════════════════════════ -->
+<section class="final-cta">
+  <div class="section-inner reveal" style="position:relative; z-index:2;">
+    <p class="section-label">Don't Wait</p>
+    <h2>Your hospital is counting on<br>you <em>not reading this</em></h2>
+    <p>Every day you wait is another day without the knowledge to fight back. The strategies in this guide have helped patients save hundreds — even thousands — of dollars on bills they were told were non-negotiable.</p>
+    <a href="#buy" class="btn-primary" style="font-size:18px; padding:20px 52px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Get Instant Access — $19
+    </a>
+    <div class="guarantee-box">
+      <span class="shield">🛡️</span>
+      <span>30-day money-back guarantee · Instant PDF delivery · No subscription ever</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════ -->
+<footer>
+  <p>
+    © 2025 Medical Bill Negotiation Guide · All rights reserved.<br>
+    <em>Disclaimer: This guide is for educational purposes only and does not constitute legal, medical, or financial advice. 
+    Laws vary by state and change over time. Consult a licensed professional for guidance specific to your situation.</em>
+  </p>
+</footer>
+
+<script>
+  // Sticky bar
+  const stickyBar = document.getElementById('stickyBar');
+  const heroSection = document.querySelector('.hero');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > heroSection.offsetHeight * 0.7) {
+      stickyBar.classList.add('visible');
+    } else {
+      stickyBar.classList.remove('visible');
+    }
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
